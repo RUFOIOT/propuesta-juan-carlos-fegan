@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Exclusiva — Juan Carlos Fegan Barahona</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════
+           RESET & BASE
+           ═══════════════════════════════════════════ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #1a1a2e;
+            background: #fafafa;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ═══════════════════════════════════════════
+           VARIABLES
+           ═══════════════════════════════════════════ */
+        :root {
+            --navy: #0a1628;
+            --navy-mid: #101d35;
+            --navy-light: #162040;
+            --gold: #c8a44e;
+            --gold-light: #e2c776;
+            --gold-dark: #a8862e;
+            --white: #ffffff;
+            --off-white: #f0ece2;
+            --gray-light: #b8b8c8;
+            --accent-blue: #1e3a5f;
+            --gradient-gold: linear-gradient(135deg, #c8a44e, #e2c776, #c8a44e);
+            --gradient-navy: linear-gradient(180deg, #0a1628 0%, #162040 100%);
+            --shadow-lg: 0 25px 60px rgba(0,0,0,0.3);
+            --shadow-md: 0 12px 35px rgba(0,0,0,0.15);
+            --shadow-gold: 0 8px 30px rgba(200,164,78,0.3);
+        }
+
+        /* ═══════════════════════════════════════════
+           TYPOGRAPHY
+           ═══════════════════════════════════════════ */
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Montserrat', sans-serif; }
+
+        /* ═══════════════════════════════════════════
+           UTILITY
+           ═══════════════════════════════════════════ */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .text-gold { color: var(--gold); }
+        .text-white { color: var(--white); }
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 8px; }
+        .mb-2 { margin-bottom: 16px; }
+        .mb-3 { margin-bottom: 24px; }
+        .mb-4 { margin-bottom: 32px; }
+
+        /* ═══════════════════════════════════════════
+           ANIMATIONS
+           ═══════════════════════════════════════════ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ═══════════════════════════════════════════
+           NAVIGATION BAR (fixed top)
+           ═══════════════════════════════════════════ */
+        .topbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(10,22,40,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(200,164,78,0.15);
+            padding: 14px 0;
+            transition: all 0.4s ease;
+        }
+        .topbar.scrolled {
+            background: rgba(10,22,40,0.97);
+            padding: 10px 0;
+        }
+        .topbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .topbar-brand {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .topbar-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gray-light);
+            font-weight: 500;
+        }
+
+        /* ═══════════════════════════════════════════
+           HERO SECTION
+           ═══════════════════════════════════════════ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-navy);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(200,164,78,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(30,58,95,0.3) 0%, transparent 50%);
+        }
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+        .hero-particles span {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(200,164,78,0.3);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+        .hero-particles span:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+        .hero-particles span:nth-child(2) { top: 20%; left: 75%; animation-delay: 1s; width: 3px; height: 3px; }
+        .hero-particles span:nth-child(3) { top: 60%; left: 85%; animation-delay: 2s; }
+        .hero-particles span:nth-child(4) { top: 70%; left: 10%; animation-delay: 3s; width: 3px; height: 3px; }
+        .hero-particles span:nth-child(5) { top: 40%; left: 50%; animation-delay: 1.5s; }
+        .hero-particles span:nth-child(6) { top: 85%; left: 40%; animation-delay: 4s; width: 4px; height: 4px; }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 120px 24px 80px;
+            max-width: 900px;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 32px;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+        .hero-photo-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 36px;
+            animation: fadeIn 1s ease 0.5s both;
+        }
+        .hero-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 60px rgba(200,164,78,0.25), 0 0 120px rgba(200,164,78,0.1);
+        }
+        .hero-photo-ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1px solid rgba(200,164,78,0.25);
+            animation: pulse 3s infinite ease-in-out;
+        }
+        .hero-photo-ring-outer {
+            position: absolute;
+            inset: -24px;
+            border-radius: 50%;
+            border: 1px solid rgba(200,164,78,0.1);
+            animation: pulse 3s infinite ease-in-out 0.5s;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease 0.7s both;
+        }
+        .hero h1 .gold-word {
+            color: var(--gold);
+            font-style: italic;
+        }
+        .hero-sub {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--gray-light);
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: 0 auto 36px;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+        .hero-cta-row {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 1.1s both;
+        }
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 36px;
+            background: var(--gradient-gold);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-gold);
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(200,164,78,0.45);
+        }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 36px;
+            background: transparent;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid rgba(200,164,78,0.4);
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            background: rgba(200,164,78,0.08);
+        }
+
+        /* ═══════════════════════════════════════════
+           SCROLL INDICATOR
+           ═══════════════════════════════════════════ */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: fadeIn 1s ease 1.5s both;
+        }
+        .scroll-mouse {
+            width: 24px;
+            height: 38px;
+            border: 2px solid rgba(200,164,78,0.4);
+            border-radius: 12px;
+            position: relative;
+        }
+        .scroll-mouse::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 2px;
+            animation: float 1.5s infinite ease-in-out;
+        }
+
+        /* ═══════════════════════════════════════════
+           FULL-WIDTH BANNER SECTIONS
+           ═══════════════════════════════════════════ */
+        .banner {
+            position: relative;
+            height: 45vh;
+            min-height: 300px;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (max-width: 768px) {
+            .banner { background-attachment: scroll; height: 35vh; min-height: 220px; }
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(10,22,40,0.7) 0%,
+                rgba(10,22,40,0.4) 40%,
+                rgba(10,22,40,0.7) 100%
+            );
+        }
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 24px;
+        }
+        .banner-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+            color: var(--white);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .banner-content p {
+            color: var(--gold-light);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+        .banner-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 16px auto 0;
+        }
+
+        /* ═══════════════════════════════════════════
+           CONTENT SECTIONS
+           ═══════════════════════════════════════════ */
+        .section {
+            padding: 100px 0;
+        }
+        .section-dark {
+            background: var(--gradient-navy);
+            color: var(--white);
+        }
+        .section-light {
+            background: var(--white);
+            color: var(--navy);
+        }
+        .section-off-white {
+            background: var(--off-white);
+            color: var(--navy);
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding: 6px 16px;
+            border-radius: 4px;
+        }
+        .section-dark .section-label {
+            color: var(--gold);
+            background: rgba(200,164,78,0.1);
+            border: 1px solid rgba(200,164,78,0.2);
+        }
+        .section-light .section-label,
+        .section-off-white .section-label {
+            color: var(--gold-dark);
+            background: rgba(200,164,78,0.1);
+            border: 1px solid rgba(200,164,78,0.2);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+        .section-dark .section-title { color: var(--white); }
+        .section-light .section-title,
+        .section-off-white .section-title { color: var(--navy); }
+
+        .section-text {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            font-weight: 300;
+            max-width: 720px;
+        }
+        .section-dark .section-text { color: rgba(255,255,255,0.75); }
+        .section-light .section-text,
+        .section-off-white .section-text { color: #444; }
+
+        .section-text strong {
+            font-weight: 600;
+        }
+        .section-dark .section-text strong { color: var(--gold-light); }
+        .section-light .section-text strong,
+        .section-off-white .section-text strong { color: var(--navy); }
+
+        .highlight-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.6;
+            padding: 32px 0 32px 32px;
+            border-left: 3px solid var(--gold);
+            margin: 40px 0;
+            max-width: 700px;
+        }
+        .section-dark .highlight-quote { color: rgba(255,255,255,0.85); }
+        .section-light .highlight-quote { color: var(--navy-mid); }
+
+        /* ═══════════════════════════════════════════
+           LEGACY TIMELINE
+           ═══════════════════════════════════════════ */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+            max-width: 600px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold), rgba(200,164,78,0.1));
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 36px;
+            margin-bottom: 36px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 20px rgba(200,164,78,0.4);
+        }
+        .timeline-year {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .timeline-text {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        /* ═══════════════════════════════════════════
+           PASSION GRID
+           ═══════════════════════════════════════════ */
+        .passion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .passion-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 36px 28px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .passion-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-gold);
+        }
+        .passion-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        .passion-icon {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+        .passion-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+        .passion-card p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* ═══════════════════════════════════════════
+           ROI / STATS
+           ═══════════════════════════════════════════ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin: 56px 0;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 36px 20px;
+            background: rgba(200,164,78,0.06);
+            border: 1px solid rgba(200,164,78,0.15);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            background: rgba(200,164,78,0.1);
+            transform: translateY(-4px);
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.6);
+            font-weight: 500;
+        }
+
+        /* ═══════════════════════════════════════════
+           FEATURES LIST (Pro500K)
+           ═══════════════════════════════════════════ */
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 40px 0;
+            max-width: 650px;
+        }
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(200,164,78,0.1);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .features-list li:last-child { border-bottom: none; }
+        .feature-check {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            background: rgba(200,164,78,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+
+        /* ═══════════════════════════════════════════
+           CTA SECTION
+           ═══════════════════════════════════════════ */
+        .cta-section {
+            position: relative;
+            padding: 120px 0;
+            background: var(--navy);
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(200,164,78,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 100%, rgba(30,58,95,0.2) 0%, transparent 50%);
+        }
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .cta-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--white);
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        .cta-content p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+        .cta-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 48px;
+            background: #25D366;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+            animation: pulse 2.5s infinite ease-in-out;
+        }
+        .cta-whatsapp:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(37,211,102,0.5);
+            animation: none;
+        }
+        .cta-whatsapp svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        .cta-note {
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.35);
+            font-style: italic;
+        }
+
+        /* ═══════════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════════ */
+        .footer {
+            background: #060e1a;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(200,164,78,0.08);
+        }
+        .footer p {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.25);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ═══════════════════════════════════════════
+           GOLD DIVIDER
+           ═══════════════════════════════════════════ */
+        .gold-line {
+            width: 80px;
+            height: 2px;
+            background: var(--gradient-gold);
+            margin: 24px 0;
+        }
+        .gold-line-center {
+            width: 80px;
+            height: 2px;
+            background: var(--gradient-gold);
+            margin: 24px auto;
+        }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .section { padding: 72px 0; }
+            .hero-photo { width: 140px; height: 140px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .stat-card { padding: 24px 12px; }
+            .passion-grid { grid-template-columns: 1fr; }
+            .cta-whatsapp { padding: 18px 32px; font-size: 0.85rem; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════ TOPBAR ═══════════════════ -->
+    <nav class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-brand">Saludsa × AI</div>
+            <div class="topbar-label">Propuesta Confidencial</div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <section class="hero">
+        <div class="hero-particles">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">Propuesta Exclusiva · Marzo 2026</div>
+
+            <div class="hero-photo-wrapper">
+                <div class="hero-photo-ring-outer"></div>
+                <div class="hero-photo-ring"></div>
+                <img src="assets/juan_carlos_fegan.jpg" alt="Juan Carlos Fegan Barahona" class="hero-photo">
+            </div>
+
+            <h1>Juan Carlos,<br>el futuro de las ventas<br>necesita tu <span class="gold-word">pasión brutal</span></h1>
+
+            <p class="hero-sub">
+                30 años construyendo el legado comercial más poderoso del mercado asegurador ecuatoriano.
+                Ahora, imagina ese genio potenciado con el <strong style="color:var(--gold);">primer copiloto de ventas con IA</strong> diseñado para Saludsa.
+            </p>
+
+            <div class="hero-cta-row">
+                <a href="#legado" class="btn-gold">Descubre la Propuesta ↓</a>
+                <a href="#cta" class="btn-outline">Hablemos Directo</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-mouse"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ SECCIÓN: TU LEGADO ═══════════════════ -->
+    <section class="section section-dark" id="legado">
+        <div class="container">
+            <div class="animate-on-scroll">
+                <span class="section-label">Tu Legado</span>
+                <h2 class="section-title">30 años no se construyen.<br>Se <span class="text-gold">conquistan</span>.</h2>
+                <div class="gold-line"></div>
+                <p class="section-text">
+                    Septiembre de 1994. Mientras el mundo apenas descubría internet, tú ya estabas construyendo
+                    lo que hoy es <strong>la fuerza comercial más temida del mercado asegurador del Ecuador</strong>.
+                    Tres décadas de trinchera, de liderar equipos, de cerrar lo que otros ni se atrevían a proponer.
+                </p>
+
+                <div class="timeline" style="margin-top:48px;">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1994 — El Inicio</div>
+                        <div class="timeline-text">Entras a Saludsa. Nadie imaginaba que ese día empezaba la era más importante de la compañía.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">MBA — IDE Business School</div>
+                        <div class="timeline-text">Visión estratégica aplicada al campo de batalla. No teoría: ejecución pura.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">PAG — INCAE Business School</div>
+                        <div class="timeline-text">Alta gerencia en la mejor escuela de negocios de Latinoamérica. La mira siempre arriba.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Hoy — VP Nacional de Marketing y Ventas</div>
+                        <div class="timeline-text">La segunda persona más influyente de Saludsa. El motor que no se detiene. El líder que el mercado respeta.</div>
+                    </div>
+                </div>
+
+                <div class="highlight-quote">
+                    "No vendes un plan de salud. Vendes tranquilidad. Vendes la certeza de que cuando todo se ponga difícil, alguien va a estar ahí."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ BANNER: MONTAÑAS ═══════════════════ -->
+    <div class="banner" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200');">
+        <div class="banner-content">
+            <h3>Quien conquista montañas,<br>conquista mercados</h3>
+            <div class="banner-divider"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ SECCIÓN: TU PASIÓN ═══════════════════ -->
+    <section class="section section-off-white" id="pasion">
+        <div class="container">
+            <div class="animate-on-scroll">
+                <span class="section-label">Tu Esencia</span>
+                <h2 class="section-title">No eres solo <span style="color:var(--gold-dark)">ventas</span>.<br>Eres fuego, montaña y camino.</h2>
+                <div class="gold-line"></div>
+                <p class="section-text">
+                    Hay ejecutivos que viven detrás de un escritorio. Tú vives en la ruta, en el barro, en la niebla de los Andes
+                    y en el silencio profundo de la selva. <strong>Eso te hace diferente. Eso te hace peligrosamente efectivo.</strong>
+                </p>
+
+                <div class="passion-grid">
+                    <div class="passion-card">
+                        <div class="passion-icon">🏍️</div>
+                        <h4>Motos de Aventura</h4>
+                        <p>Donde otros ven un camino imposible, tú ves la siguiente curva. La moto no es un hobby — es filosofía: avanzar, siempre avanzar, sin importar el terreno.</p>
+                    </div>
+                    <div class="passion-card">
+                        <div class="passion-icon">🏔️</div>
+                        <h4>La Montaña</h4>
+                        <p>Los Andes no son solo paisaje para ti. Son el gimnasio donde forjas la misma disciplina y resiliencia que aplicas cerrando negocios a las 11 de la noche.</p>
+                    </div>
+                    <div class="passion-card">
+                        <div class="passion-icon">🌿</div>
+                        <h4>Terra Bambu — Mindo</h4>
+                        <p>Tu hostería en el corazón del bosque nublado. Ecoturismo con alma. Un proyecto que demuestra que entiendes la conexión entre naturaleza, bienestar y negocio.</p>
+                    </div>
+                    <div class="passion-card">
+                        <div class="passion-icon">🔮</div>
+                        <h4>Búsqueda Interior</h4>
+                        <p>La espiritualidad no es debilidad — es tu arma secreta. La profundidad con la que conectas contigo mismo es la misma con la que conectas con cada cliente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ BANNER: MOTOS ═══════════════════ -->
+    <div class="banner" style="background-image: url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1200');">
+        <div class="banner-content">
+            <h3>La ruta nunca es recta.<br>Por eso necesitas potencia.</h3>
+            <p>Y la IA es el turbo que faltaba.</p>
+            <div class="banner-divider"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ SECCIÓN: LA REVOLUCIÓN ═══════════════════ -->
+    <section class="section section-dark" id="revolucion">
+        <div class="container">
+            <div class="animate-on-scroll">
+                <span class="section-label">La Revolución</span>
+                <h2 class="section-title">El primer <span class="text-gold">copiloto de ventas con IA</span><br>para Saludsa</h2>
+                <div class="gold-line"></div>
+                <p class="section-text">
+                    Juan Carlos, no te estoy vendiendo software. Te estoy proponiendo <strong>un arma</strong>.
+                    Un sistema de inteligencia artificial que conoce al prospecto mejor que él mismo.
+                    Que personaliza cada oferta, cada mensaje, cada punto de contacto.
+                    <strong>Exactamente como lo harías tú — pero a escala masiva y en tiempo real.</strong>
+                </p>
+
+                <div class="highlight-quote">
+                    "Imagina tener 500 versiones de ti mismo cerrando ventas simultáneamente, cada una hablándole al cliente en su propio idioma emocional."
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">$4.2M</div>
+                        <div class="stat-label">Ahorros Anuales<br>(Proyección Alta)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">340%</div>
+                        <div class="stat-label">ROI Estimado<br>Primer Año</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$2.8M</div>
+                        <div class="stat-label">Ahorros Anuales<br>(Proyección Conservadora)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Operación<br>Sin Pausa</div>
+                    </div>
+                </div>
+
+                <p class="section-text" style="margin-top:32px;">
+                    <strong>¿Qué hace el copiloto?</strong><br><br>
+                    → <strong>Hiper-personaliza</strong> cada propuesta comercial con datos reales del prospecto<br>
+                    → <strong>Automatiza</strong> el pipeline de ventas sin perder el toque humano<br>
+                    → <strong>Predice</strong> qué prospecto está listo para cerrar y cuándo<br>
+                    → <strong>Escala</strong> tu metodología de ventas a cada asesor de la fuerza comercial<br>
+                    → <strong>Aprende</strong> de cada interacción y mejora continuamente
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ BANNER: IA / TECH ═══════════════════ -->
+    <div class="banner" style="background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200');">
+        <div class="banner-content">
+            <h3>Inteligencia Artificial<br>al servicio del genio humano</h3>
+            <p>Tecnología que amplifica, no que reemplaza</p>
+            <div class="banner-divider"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ SECCIÓN: PRO500K POTENCIADO ═══════════════════ -->
+    <section class="section section-light" id="pro500k">
+        <div class="container">
+            <div class="animate-on-scroll">
+                <span class="section-label">Pro500K + IA</span>
+                <h2 class="section-title">El plan más <span style="color:var(--gold-dark)">top</span> del mercado,<br>vendido como nunca antes</h2>
+                <div class="gold-line"></div>
+                <p class="section-text">
+                    El <strong>Pro500K</strong> ya es el mejor plan de salud del Ecuador. La más alta cobertura, la mejor red médica,
+                    libertad total de elección. Pero un producto extraordinario merece una <strong>estrategia de venta extraordinaria</strong>.
+                </p>
+
+                <ul class="features-list" style="margin-top:40px;">
+                    <li>
+                        <span class="feature-check">✦</span>
+                        <div>
+                            <strong>La más alta cobertura del mercado ecuatoriano</strong><br>
+                            <span style="color:#666; font-size:0.9rem;">Protección sin techo. Tranquilidad sin letra pequeña.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="feature-check">✦</span>
+                        <div>
+                            <strong>Libre elección de médicos y hospitales en Ecuador</strong><br>
+                            <span style="color:#666; font-size:0.9rem;">El cliente decide. Sin restricciones. Sin redes cerradas.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="feature-check">✦</span>
+                        <div>
+                            <strong>Red médica internacional de prestigio</strong><br>
+                            <span style="color:#666; font-size:0.9rem;">Clínica Universidad de Navarra (España), hospitales líderes en Latinoamérica y España.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="feature-check">✦</span>
+                        <div>
+                            <strong>Programa Vitality de bienestar</strong><br>
+                            <span style="color:#666; font-size:0.9rem;">Prevención activa. Porque la mejor medicina es no necesitarla.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="feature-check">✦</span>
+                        <div>
+                            <strong>Dr. Salud 24/7</strong><br>
+                            <span style="color:#666; font-size:0.9rem;">Acceso médico inmediato, cualquier día, cualquier hora.</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="highlight-quote" style="color: var(--navy-mid);">
+                    "Ahora imagina que cada prospecto recibe una propuesta del Pro500K que habla directamente de sus miedos, sus necesidades, su momento de vida. Eso es lo que hace la IA: convierte un producto excelente en una experiencia irresistible."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ BANNER: NATURALEZA / LODGE ═══════════════════ -->
+    <div class="banner" style="background-image: url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1200');">
+        <div class="banner-content">
+            <h3>De Terra Bambu al futuro</h3>
+            <p>Naturaleza · Visión · Transformación</p>
+            <div class="banner-divider"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ CTA FINAL ═══════════════════ -->
+    <section class="cta-section" id="cta">
+        <div class="cta-content">
+            <div class="animate-on-scroll">
+                <span class="section-label" style="color: var(--gold); background: rgba(200,164,78,0.1); border: 1px solid rgba(200,164,78,0.2); display: inline-block; padding: 6px 16px; border-radius: 4px; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 5px; font-weight: 600; margin-bottom: 24px;">Siguiente Paso</span>
+                <h2>Juan Carlos,<br>esto no es una presentación.<br>Es una <span class="text-gold">invitación a liderar</span>.</h2>
+                <p>
+                    30 años te prepararon para este momento. La IA no viene a reemplazar tu genio —
+                    viene a <strong style="color:var(--gold-light);">multiplicarlo</strong>. Solo necesito 30 minutos
+                    para mostrarte cómo se ve el futuro de las ventas en Saludsa.
+                </p>
+                <a href="https://wa.me/593999793094?text=Juan%20Carlos%2C%20quiero%20mostrarte%20c%C3%B3mo%20el%20copiloto%20de%20ventas%20con%20IA%20puede%20transformar%20la%20operaci%C3%B3n%20comercial%20de%20Saludsa.%20%C2%BFCu%C3%A1ndo%20tienes%2030%20minutos%3F" target="_blank" class="cta-whatsapp">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Agendar Reunión por WhatsApp
+                </a>
+                <p class="cta-note">Propuesta confidencial preparada exclusivamente para Juan Carlos Fegan Barahona · Marzo 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="footer">
+        <p>Saludsa × AI · Propuesta Estratégica 2026 · Documento Confidencial</p>
+    </footer>
+
+    <!-- ═══════════════════ JS ═══════════════════ -->
+    <script>
+        // Topbar scroll effect
+        const topbar = document.getElementById('topbar');
+        window.addEventListener('scroll', () => {
+            topbar.classList.toggle('scrolled', window.scrollY > 80);
+        });
+
+        // Scroll-triggered animations (IntersectionObserver)
+        const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
